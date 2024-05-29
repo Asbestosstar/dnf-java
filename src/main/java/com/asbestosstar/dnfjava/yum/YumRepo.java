@@ -267,7 +267,7 @@ return latest;
     	        while ((bytesRead = in.read(buffer, 0, buffer.length)) != -1) {
     	            out.write(buffer, 0, bytesRead);
     	        }
-    	        byte[] bytes = out.toByteArray();
+    	        //byte[] bytes = out.toByteArray();
     	        //bytes is gz make it not gz
     	    	java.util.zip.GZIPInputStream gzin = new java.util.zip.GZIPInputStream(in);
     	    	java.io.ByteArrayOutputStream byteout = new java.io.ByteArrayOutputStream();
@@ -494,8 +494,8 @@ public static class Entry {
          this.name = name;
          this.arch = arch;
          this.versionRelease = versionRelease;
-     this.requires=requires;
-     this.files=files;
+     this.requires=requires2;
+     this.files=fileList;
 this.location=location;         
      }
 	
