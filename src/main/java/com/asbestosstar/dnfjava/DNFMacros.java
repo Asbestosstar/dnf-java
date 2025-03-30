@@ -1,8 +1,8 @@
 package com.asbestosstar.dnfjava;
 
-public class DNFMacros implements Macros{
+public class DNFMacros{
 
-	public static void setDefaultMacros(DnfJava instance) {
+	public static  void setDefaultMacros(DnfJava instance) {
 		instance.addMacro("%{_base}", "/");
 	    instance.addMacro("%{_sysconfdir}", "%{_base}/etc");
 	    instance.addMacro("%{_prefix}", "%{_base}/usr");

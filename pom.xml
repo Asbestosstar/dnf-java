@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.asbestosstar</groupId>
   <artifactId>dnf-java</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.0.1</version>
      <properties>
  	<maven.compiler.target>1.8</maven.compiler.target>
  	 	<maven.compiler.source>1.8</maven.compiler.source>
@@ -14,9 +14,124 @@
   		<version>1.4.0.Final</version>
   	</dependency>
   	 <dependency>
-  		<groupId>io.kaitai</groupId>
-  		<artifactId>kaitai-struct-runtime</artifactId>
-  		<version>0.10</version>
+  		<groupId>com.asbestosstar</groupId>
+  		<artifactId>rpm-java</artifactId>
+  		<version>0.0.1</version>
   	</dependency>
   </dependencies>
+  
+  
+  
+  
+  
+  
+  <!-- Add necessary metadata for Maven Central -->
+	<name>DNF/YUM Java Library</name>
+	<description>A Java library for handling RPM files with very basic YUM/DNF commands.</description>
+	<url>https://pagure.io/asbestosstar/dnf-java</url>
+
+	<licenses>
+		<license>
+			<name>The Unlicense</name>
+			<url>https://unlicense.org/</url>
+		</license>
+	</licenses>
+
+	<developers>
+		<developer>
+			<name>Asbestosstar</name>
+			<email>asbestosstar@asbestosstar.com</email>
+			<organization>Asbestosstar</organization>
+			<organizationUrl>https://asbestosstar.com</organizationUrl>
+		</developer>
+	</developers>
+
+	<scm>
+		<connection>scm:git:https://pagure.io/dnf-java.git</connection>
+		<developerConnection>scm:git:ssh://git@pagure.io/dnf-java.git</developerConnection>
+		<url>https://github.com/asbestosstar/dnf-java</url>
+	</scm>
+
+	<!-- Distribution Management -->
+	<distributionManagement>
+		<snapshotRepository>
+			<id>central</id>
+			<url>https://central.sonatype.org/</url>
+		</snapshotRepository>
+		<repository>
+			<id>central</id>
+			<url>
+				https://central.sonatype.org/</url>
+		</repository>
+	</distributionManagement>
+
+
+	<!-- Build Configuration -->
+	<build>
+		<plugins>
+			<!-- Maven Source Plugin -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+				<version>3.2.1</version>
+				<executions>
+					<execution>
+						<id>attach-sources</id>
+						<goals>
+							<goal>jar-no-fork</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- Maven Javadoc Plugin -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.4.0</version>
+				<executions>
+					<execution>
+						<id>attach-javadocs</id>
+						<goals>
+							<goal>jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- Maven GPG Plugin -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-gpg-plugin</artifactId>
+				<version>3.0.1</version>
+				<executions>
+					<execution>
+						<id>sign-artifacts</id>
+						<phase>package</phase>
+						<goals>
+							<goal>sign</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<!-- Nexus Staging Maven Plugin -->
+			<plugin>
+				<groupId>org.sonatype.central</groupId>
+				<artifactId>central-publishing-maven-plugin</artifactId>
+				<version>0.7.0</version>
+				<extensions>true</extensions>
+				<configuration>
+					<publishingServerId>central</publishingServerId>
+					<autoPublish>true</autoPublish>
+				</configuration>
+			</plugin>
+
+
+		</plugins>
+	</build>
+  
+  
+  
+  
 </project>
